@@ -1,0 +1,67 @@
+body {
+  background: #0f0f0f;
+  color: white;
+  font-family: Arial;
+  padding: 40px;
+}
+
+h1 {
+  margin-bottom: 30px;
+}
+
+#search {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: #222;
+  color: white;
+  margin-bottom: 40px;
+}
+
+.users-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.user-card {
+  background: #181818;
+  padding: 20px;
+  border-radius: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.user-link {
+  text-decoration: none;
+  color: white;
+}
+
+.user-link p {
+  color: #aaa;
+  margin-top: 10px;
+}
+
+.delete-btn {
+  background: red;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: #d60000;
+}
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #181818;
+  padding: 20px 40px;
+  margin-bottom: 40px;
+  border-bottom:1px solid #333;
+}

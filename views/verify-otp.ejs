@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP</title>
+    <link rel="stylesheet" href="../verify.css" />
+</head>
+<body>
+<div class="container">
+  <h2>Verify OTP</h2>
+  <p class="subtitle">Enter the 6-digit code sent to your email</p>
+  <form action="/verify-otp" method="POST">
+    <input
+      type="text"
+      name="otp"
+      maxlength="6"
+      placeholder="000000"
+      required>
+    <button type="submit">Verify Email</button>
+  </form>
+  <% if (error) { %>
+    <p class="error">
+      <%= error %>
+    </p>
+  <% } %>
+</div>
+</body>
+</html>

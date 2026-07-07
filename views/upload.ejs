@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload</title>
+    <link rel="stylesheet" href="../upload.css" />
+</head>
+<body>
+  <div class="upload-container">
+    <h1>Upload</h1>
+    <form
+      action="/upload"
+      method="POST"
+      enctype="multipart/form-data">
+      <label>Title Name</label>
+      <input type="text"  name="title"  placeholder="Enter video title" required>
+      <label>Video Description</label>
+      <textarea name="description" placeholder="Describe your video..."  rows="5"  required></textarea>
+      <label>Upload Thumbnail</label>
+        <label class="upload-box" for="thumbnail">
+        <img id="thumbnail-preview" style="display:none;">
+        <span id="thumbnail-text" class="plus">+</span>
+        </label>
+        <input
+        type="file"
+        id="thumbnail"
+        name="thumbnail"
+        accept="image/*"
+        hidden
+        required
+        >
+        <input
+          type="hidden"
+          name="duration"
+          id="duration">
+      <label>Upload Video</label>
+        <label class="upload-box" for="video">
+        <video
+            id="video-preview"
+            controls
+            style="display:none;">
+        </video>
+        <span id="video-text" class="plus"> +</span>
+        </label>
+        <input
+        type="file"
+        id="video"
+        name="video"
+        accept="video/*"
+        hidden
+        required
+        >
+      <button type="submit" class="submit-btn"> Upload </button>
+    </form>
+  </div>
+  <script>
+    const thumbnail = document.getElementById("thumbnail");
+    const thumbnailPreview =document.getElementById("thumbnail-preview");
+    const thumbnailText =
+    document.getElementById("thumbnail-text");
+    thumbnail.addEventListener("change",
+    function () {
+        const file = this.files[0];
+        if (!file) return;
+        thumbnailPreview.src =URL.createObjectURL(file);
+        thumbnailPreview.style.display ="block";
+        thumbnailText.style.display ="none";
+    }
+    );
+    const video =document.getElementById("video");
+    const videoPreview =document.getElementById("video-preview");
+    const videoText =document.getElementById("video-text" );
+    video.addEventListener("change",function () {
+        const file = this.files[0];
+        if (!file) return;
+        videoPreview.src =URL.createObjectURL(file);
+        videoPreview.style.display ="block";
+        videoText.style.display ="none";
+    }
+    );
+  </script>
+</body>
+</html>

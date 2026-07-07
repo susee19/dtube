@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Channel</title>
+    <link rel="stylesheet" href="../channel.css" />
+</head>
+<body>
+  <nav class="navbar">
+  <a href="/page2">Home </a>
+  <form action="/delete-account" method="POST"
+    onsubmit="return confirm('Are you sure you want to delete your account? This action cannot be undone.')">
+    <button class="delete-account-btn">Delete Account</button>
+  </form>
+  </nav>
+  <div class="channel-header">
+  <img src="<%= user.profile_picture ? '/profile/' + user.profile_picture.split('/').pop(): '/default.jpg' %>" class="profile-pic"
+    id="profilePic">
+  <div>
+    <h1><%= user.name %></h1>
+    <p>
+      <%= user.subscribers %>
+      subscribers
+    </p>
+  </div>
+</div>
+<form
+  id="profileForm"
+  action="/change-profile-picture"
+  method="POST"
+  enctype="multipart/form-data">
+  <input
+    type="file"
+    name="profile"
+    id="profileInput"
+    accept="image/*"
+    hidden>
+</form>
+  <h2>Your Videos</h2>
+  <div class="video-grid">
+    <% videos.forEach(video=> { %>
+      <div class="video-card">
+        <img src="/thumbnail/<%= video.thumbnail_path.split('/').pop() %>" class="thumbnail">
+        <h3><%= video.title %></h3>
+        <p>
+          <%= video.views %>
+          views
+        </p>
+        <p>
+          👍
+          <%= video.likes %>
+          likes
+        </p>
+        <details>
+          <summary>
+            ⋮
+          </summary>
+          <form
+            action="/edit/<%= video.id %>"
+            method="GET">
+            <button>
+              Edit
+            </button>
+          </form>
+          <form
+          action="/delete/<%= video.id %>"
+          method="POST"
+          onsubmit="
+            return confirm(
+              'Delete this video?'
+            );
+          ">
+          <button>Delete</button>
+          </form>
+        </details>
+      </div>
+    <% }) %>
+  </div>
+ <script>
+const profilePic =document.getElementById("profilePic");
+const profileInput =document.getElementById("profileInput");
+const profileForm =document.getElementById("profileForm");
+profilePic.addEventListener("click",() => {
+      profileInput.click();
+    }
+  );
+profileInput.addEventListener(
+    "change",
+    () => {
+      profileForm.submit();
+    }
+  );
+</script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dtube</title>
+  <link rel="stylesheet" href="../view.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      DTube
+    </div>
+    <a href="/page2">Home </a>
+  </nav>
+  <div class="watch-container">
+    <div class="left-section">
+      <video
+        controls
+        class="main-video">
+        <source
+          src="/video/<%= video.video_path.split('/').pop() %>">
+      </video>
+      <h2 class="title"> <%= video.title %></h2>
+      <div class="video-info">
+        <form
+          action="/like/<%= video.id %>"
+          method="POST">
+          <button type="submit" class="like-btn <%= liked ? 'active' : '' %>"> 👍 <%= video.likes %></button>
+        </form>
+        <span><%= video.views %> views</span>
+      </div>
+      <div class="channel-box">
+        <a href="/channel/<%= video.user_id %>" class="channel-info">
+          <img src="<%= video.profile_picture ? '/profile/' + video.profile_picture.split('/').pop(): '/default.jpg' %>" class="channel-profile-pic">
+          <div class="channel-details">
+            <h3><%= video.name %></h3
+            <p>
+              <%= video.subscribers %>
+              subscribers
+            </p>
+          </div>
+        </a>
+
+        <form
+          action="/subscribe/<%= video.user_id %>"
+          method="POST">
+          <input
+            type="hidden"
+            name="videoId"
+            value="<%= video.id %>">
+          <button type="submit" class="subscribe-btn<%= subscribed? 'subscribed': '' %>">
+            <%= subscribed ? 'Subscribed': 'Subscribe' %>
+          </button>
+        </form>
+      </div>
+      <div class="description-box">
+        <p><%= video.description %></p>
+      </div>
+      <div class="comments-box">
+        <h3>Comments </h3>
+        <form
+          action="/comment/<%= video.id %>"
+          method="POST">
+          <textarea
+            name="comment"
+            placeholder="Add a comment..."
+            required>
+          </textarea>
+          <button type="submit">Comment </button>
+        </form>
+        <% comments.forEach(c => { %>
+          <div class="comment">
+            <a href="/channel/<%= c.user_id %>">
+              <img
+                src="<%= c.profile_picture
+                  ? '/profile/' + c.profile_picture.split('/').pop()
+                  : '/default.jpg' %>"
+                class="comment-profile-pic">
+            </a>
+            <div class="comment-content">
+              <a href="/channel/<%= c.user_id %>" class="comment-name">
+                <h4> <%= c.name %></h4>
+              </a>
+              <p><%= c.comment %></p>
+            </div>
+            <form
+              action="/comment/like/<%= c.id %>"
+              method="POST">
+              <input
+                type="hidden"
+                name="videoId"
+                value="<%= video.id %>">
+              <button class="comment-like-btn">👍 <%= c.likes %></button>
+            </form>
+            <% if (
+                currentUser === c.user_id
+                ||
+                currentUser === video.user_id
+            ) { %>
+              <form
+                action="/comment/delete/<%= c.id %>"
+                method="POST">
+                <input
+                  type="hidden"
+                  name="videoId"
+                  value="<%= video.id %>">
+                <button class="delete-comment"> Delete</button>
+              </form>
+            <% } %>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+    <div class="right-section">
+      <% suggested.forEach(v => { %>
+        <a href="/watch/<%= v.id %>" class="suggested-card">
+          <img
+            src="/thumbnail/<%= v.thumbnail_path.split('/').pop() %>"
+            class="suggested-thumb">
+          <div>
+            <h4><%= v.title %></h4>
+            <p><%= v.name %></p>
+          </div>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+</body>
+</html>

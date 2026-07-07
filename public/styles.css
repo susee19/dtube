@@ -1,0 +1,143 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #0f0f0f;
+  color: white;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  width: 420px;
+  background: #1c1c1c;
+  padding: 45px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(255,255,255,0.08);
+}
+
+.logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+.logo-icon {
+  width: 50px;
+  height: 50px;
+}
+
+.tagline {
+  color: #b5b5b5;
+  margin-bottom: 35px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 18px;
+  border: none;
+  border-radius: 10px;
+  background: #2a2a2a;
+  color: white;
+  font-size: 15px;
+}
+
+input:focus {
+  outline: 2px solid #ff0000;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.buttons button {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: #ff0000;
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.buttons button:hover {
+  background: #d90000;
+}
+
+.buttons a {
+  flex: 1;
+}
+.single-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: #ff0000;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.single-btn:hover {
+  background: #d90000;
+}
+.error {
+  color: red;
+  margin-bottom: 15px;
+}
+
+.google-btn {
+  width: 100%;
+  margin-top: 18px;
+  padding: 12px 18px;
+  background: #1f1f1f;
+  border: 1px solid #333;
+  border-radius: 10px;
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  transition: 0.2s;
+}
+
+.google-btn:hover {
+  background: #2a2a2a;
+  border-color: #555;
+}
+
+.google-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+.forgot-link {
+  display: block;
+  text-align: right;
+  margin-bottom: 20px;
+  color: #b5b5b5;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.forgot-link:hover {
+  color: #ffffff;
+}

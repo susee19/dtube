@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DTube</title>
+    <link rel="stylesheet" href="../styles1.css" />
+</head>
+<body>
+    <nav class="navbar">
+   <div class="logo">
+    <svg
+        class="logo-svg"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 512 512">
+        <path
+        fill="#ff0000"
+        d="M256,11C120.9,11,11,120.9,11,256s109.9,245,245,245s245-109.9,245-245S391.1,11,256,11z"/>
+        <path
+        fill="white"
+        d="m354.2,247.4l-135.1-92.4c-4.2-3.1-15.4-3.1-16.3,8.6v184.8c1,11.7 12.4,11.9 16.3,8.6l135.1-92.4c3.5-2.1 8.3-10.7 0-17.2zm-130.5,81.3v-145.4l106.1,72.7-106.1,72.7z"/>
+    </svg>
+    <span>DTube</span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="/page2">Home</a></li>
+        <li><a href="/trending">Trending</a></li>
+        <li><a href="/upload">Upload</a></li>
+        <li><a href="/channel">My Channel</a></li>
+        <li><a href="/logout">Logout</a></li>
+    </ul>
+    </nav>
+    <h2 class="trending-title">Trending Page</h2>
+    <div class="video-grid">
+    <% videos.forEach(video => { %>
+        <div class="video-card">
+        <a href="/watch/<%= video.id %>">
+        <img src="/thumbnail/<%= video.thumbnail_path.split('/').pop() %>" class="thumbnail"/>
+        <span class="duration">
+          <%= video.duration %>
+        </span>
+        </a>
+        <h3><%= video.title %></h3>
+        <div class="video-channel">
+  <img src="<%= video.profile_picture? '/profile/' + video.profile_picture.split('/').pop(): '/default.jpg' %>" class="small-profile-pic">
+  <p class="channel-name"><%= video.name %></p>
+</div>
+        </div>
+    <% }) %>
+    </div>
+</body>
+</html>

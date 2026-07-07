@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1 class="logo">
+      <svg
+        class="logo-icon"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 512 512">
+        <path
+          fill="#ff0000"
+          d="M256,11C120.9,11,11,120.9,11,256s109.9,245,245,245s245-109.9,245-245S391.1,11,256,11z"/>
+        <path
+          fill="white"
+          d="m354.2,247.4l-135.1-92.4c-4.2-3.1-15.4-3.1-16.3,8.6v184.8c1,11.7 12.4,11.9 16.3,8.6l135.1-92.4c3.5-2.1 8.3-10.7 0-17.2zm-130.5,81.3v-145.4l106.1,72.7-106.1,72.7z"/>
+      </svg>
+      DTube</h1>
+    <p class="tagline">Create your account</p>
+    <% if (error) { %>
+    <p class="error"><%= error %></p>
+    <% } %>
+    <form action="/register" method="POST">
+      <input
+        type="text"
+        name="name"
+        placeholder="Username"
+        value="<%= name || '' %>"
+        required
+      >
+      <input
+        type="email"
+        name="email"
+        placeholder="Email"
+        value="<%= email || '' %>"
+        required
+      >
+      <input
+        type="password"
+        name="password"
+        placeholder="Password"
+        required
+      >
+      <button class="single-btn" type="submit">Register</button>
+    </form>
+  </div>
+</body>
+</html>

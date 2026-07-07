@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit</title>
+    <link rel="stylesheet" href="../edit.css" />
+</head>
+<body>
+  <div class="edit-container">
+    <a href="/channel" class="back-btn"> Back to My Channel</a>
+    <h1>Edit Video</h1>
+    <form
+      action="/edit/<%= video.id %>"
+      method="POST">
+      <label>Title</label>
+      <input
+        type="text"
+        name="title"
+        value="<%= video.title %>"
+        required>
+      <label>Description</label>
+      <textarea
+        name="description"
+        required><%= video.description %>
+      </textarea>
+      <button type="submit" class="save-btn"> Save Changes</button>
+    </form>
+  </div>
+</body>
+</html>

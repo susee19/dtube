@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"content="width=device-width, initial-scale=1.0">
+  <title>Channel</title>
+  <link
+    rel="stylesheet"
+    href="../channel.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/page2">Home</a>
+  </nav>
+  <div class="channel-header">
+    <img src="<%= user.profile_picture? '/profile/' + user.profile_picture.split('/').pop(): '/default.jpg' %>" class="profile-pic">
+    <div>
+      <h1><%= user.name %></h1>
+      <p>
+        <%= user.subscribers %>
+        subscribers
+      </p>
+    </div>
+  </div>
+  <h2>Videos</h2>
+  <div class="video-grid">
+    <% videos.forEach(video => { %>
+      <a href="/watch/<%= video.id %>" class="video-card-link">
+        <div class="video-card">
+          <img src="/thumbnail/<%= video.thumbnail_path.split('/').pop() %>" class="thumbnail">
+          <h3><%= video.title %></h3>
+          <p>
+            <%= video.views %>
+            views
+          </p>
+          <p>
+            👍
+            <%= video.likes %>
+            likes
+          </p>
+        </div>
+      </a>
+    <% }) %>
+  </div>
+</body>
+</html>

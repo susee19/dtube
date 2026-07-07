@@ -1,0 +1,80 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial;
+}
+
+body {
+  background: #0f0f0f;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.edit-container {
+  width: 700px;
+  background: #181818;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow:0 0 25px rgba(0,0,0,0.4);
+}
+
+.back-btn {
+  color: #aaa;
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 30px;
+}
+
+.back-btn:hover {
+  color: white;
+}
+
+.edit-container h1 {
+  color: white;
+  margin-bottom: 35px;
+  text-align: center;
+}
+
+.edit-container label {
+  color: white;
+  display: block;
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.edit-container input,
+.edit-container textarea {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 25px;
+  border: none;
+  border-radius: 12px;
+  background: #2a2a2a;
+  color: white;
+  font-size: 16px;
+}
+
+.edit-container textarea {
+  min-height: 200px;
+  resize: vertical;
+}
+
+.save-btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: #ff0000;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.save-btn:hover {
+  background: #d60000;
+}
